@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Test Socket</title></head>
+<body>
+<h3>Escuchando stock_actualizado</h3>
+<pre id="log"></pre>
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+  const log = document.getElementById('log');
+  const socket = io('http://localhost:3000', { transports: ['websocket'] });
+  socket.on('connect', () => {
+    log.textContent += 'Conectado: ' + socket.id + '\n';
+  });
+  socket.on('stock_actualizado', data => {
+    log.textContent += 'Evento: ' + JSON.stringify(data) + '\n';
+  });
+  socket.on('disconnect', () => {
+    log.textContent += 'Desconectado\n';
+  });
+</script>
+</body>
+</html>
